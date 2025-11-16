@@ -238,12 +238,12 @@
 % tcolorbox環境（背景パターンで区別）
 % ========================================
 
-% 定義環境（白背景 + 細線）- 自動番号付き
+% 定義環境（赤系：薄い赤背景 + 赤枠）- 自動番号付き
 % 注: #1はラベル（オプション）、#2はタイトル（必須）
 \newtcolorbox{definitionbox}[2][]{
     enhanced,
-    colback=white,
-    colframe=black,
+    colback=red!5,
+    colframe=red!70!black,
     boxrule=0.8pt,
     sharp corners,
     left=10pt, right=10pt, top=8pt, bottom=8pt,
@@ -252,12 +252,12 @@
     title={Definition \thedefinition\if\relax\detokenize{#2}\relax\else\quad\textbf{#2}\fi}
 }
 
-% 定理環境（薄灰色背景 + 中太線）- 自動番号付き
+% 定理環境（青系：薄い青背景 + 青枠）- 自動番号付き
 % 注: #1はラベル（オプション）、#2はタイトル（必須）
 \newtcolorbox{theorembox}[2][]{
     enhanced,
-    colback=black!5,
-    colframe=black,
+    colback=blue!5,
+    colframe=blue!70!black,
     boxrule=1pt,
     sharp corners,
     left=10pt, right=10pt, top=8pt, bottom=8pt,
