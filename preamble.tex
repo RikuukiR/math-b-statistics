@@ -174,7 +174,7 @@
 % 解答を表示したい場合：\showanswertrue
 % 解答を隠したい場合：\showanswerfalse
 \newif\ifshowanswer
- % ←ここを \showanswertrue に変更すると解答が表示されます
+% ←ここを \showanswertrue に変更すると解答が表示されます
 \showanswertrue
 % 穴埋めコマンドの修正版（upLaTeX対応）
 \newcommand{\Blank}[2][3cm]{%
@@ -249,7 +249,7 @@
     left=10pt, right=10pt, top=8pt, bottom=8pt,
     fonttitle=\bfseries,
     code={\refstepcounter{definition}\if\relax\detokenize{#1}\relax\else\label{#1}\fi}, % #1が空でない場合のみラベル設定
-    title={Definition \thedefinition\if\relax\detokenize{#2}\relax\else\ \textbf{#2}\fi}
+    title={Definition \thedefinition\if\relax\detokenize{#2}\relax\else\quad\textbf{#2}\fi}
 }
 
 % 定理環境（薄灰色背景 + 中太線）- 自動番号付き
@@ -263,7 +263,7 @@
     left=10pt, right=10pt, top=8pt, bottom=8pt,
     fonttitle=\bfseries,
     code={\refstepcounter{theorem}\if\relax\detokenize{#1}\relax\else\label{#1}\fi}, % #1が空でない場合のみラベル設定
-    title={Theorem \thetheorem\if\relax\detokenize{#2}\relax\else\ \textbf{#2}\fi}
+    title={Theorem \thetheorem\if\relax\detokenize{#2}\relax\else\quad\textbf{#2}\fi}
 }
 
 % 問題環境（濃い灰色背景 + 太線）
