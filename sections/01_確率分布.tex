@@ -1,0 +1,111 @@
+% 第１節 確率分布
+\section{確率分布}
+\subsection{確率変数と確率分布}
+
+\subsection{確率変数の期待値と分散}
+
+    \begin{theorembox}[thm:確率変数の期待値]{\textbf{確率変数の期待値}}
+        確率変数 $X$ の期待値 $E(X)$ を次のように表すことができる.
+
+        \begin{align}
+            \bm{E(X) = x_1p_1 + x_2p_2 + \cdots + x_np_n = \sum_{i=1}^{n} x_ip_i}
+            \label{eq:確率変数の期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:aX + bの期待値]{\textbf{$aX + b$の期待値}}
+        $X$ を確率変数, $a$ , $b$ を定数とするとき次が成り立つ.
+
+        \begin{align}
+            \bm{E(aX + b) = aE(X) + b}
+            \label{eq:aX + bの期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:確率変数の分散]{\textbf{確率変数の分散}}
+        $X$ を確率変数とするとき, $X$ の分散 $V(X)$ を次のように表すことができる.
+
+        \begin{align}
+            \bm{V(X)} &\bm{= E((X - m)^2)}\notag\\
+                    &= (x_1 - m)^2p_1 + (x_2 - m)^2p_2 + \cdots + (x_n - m)^2p_n\notag\\
+                    &= \bm{\sum_{k=1}^{n} (x_k - m)^2p_k}
+            \label{eq:確率変数の分散}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:分散と期待値]{\textbf{分散と期待値}}
+        $X$ を確率変数とするとき, $X$ の分散 $V(X)$ と期待値 $E(X)$ について次が成り立つ.
+
+        \begin{align}
+            \bm{V(X) = E(X^2) - (E(X))^2}
+            \label{eq:分散と期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:確率変数の標準偏差]{\textbf{確率変数の標準偏差}}
+        $X$ を確率変数とするとき, $X$ の標準偏差 $\sigma(X)$ を次のように表すことができる.
+
+        \begin{align}
+            \bm{\sigma(X) = \sqrt{V(X)}}
+            \label{eq:確率変数の標準偏差}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:aX + bの分散と標準偏差]{\textbf{$aX + b$の分散と標準偏差}}
+        $X$ を確率変数, $a$ , $b$ を定数とするとき, 次が成り立つ.
+
+        \begin{align}
+            \bm{V(aX + b) = a^2V(X)}
+            \label{eq:aX + bの分散}\\
+            \bm{\sigma(aX + b) = |a|\sigma(X)}
+            \label{eq:aX + bの標準偏差}
+        \end{align}
+    \end{theorembox}
+
+
+
+
+\newpage
+\subsection{確率変数の和と積}
+    \begin{theorembox}[thm:確率変数の和の期待値]{\textbf{確率変数の和の期待値}}
+        $2$ つの確率変数 $X$ , $Y$ について一般に次が成り立つ.
+
+        \begin{align}
+            \bm{E(X + Y) = E(X) + E(Y)}
+            \label{eq:確率変数の和の期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:aX + bYの期待値]{\textbf{$aX + bY$の期待値}}
+        $X$ , $Y$ を確率変数, $a$ , $b$ を定数とするとき次が成り立つ.
+
+        \begin{align}
+            \bm{E(aX + bY) = aE(X) + bE(Y)}
+            \label{eq:aX + bYの期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:独立な2つの確率変数の積の期待値]{\textbf{独立な2つの確率変数の積の期待値}}
+        $2$ つの確率変数 \uwave{$X$ , $Y$ が互いに独立}であるとき一般に次が成り立つ.
+
+        \begin{align}
+            \bm{E(XY) = E(X)E(Y)}
+            \label{eq:独立な2つの確率変数の積の期待値}
+        \end{align}
+    \end{theorembox}
+
+    \begin{theorembox}[thm:独立な2つの確率変数の和の分散]{\textbf{独立な2つの確率変数の和の分散}}
+        $2$ つの確率変数 \uwave{$X$ , $Y$ が互いに独立}であるとき一般に次が成り立つ.
+
+        \begin{align}
+            \bm{V(X + Y) = V(X) + V(Y)}
+            \label{eq:独立な2つの確率変数の和の分散}
+        \end{align}
+    \end{theorembox}
+
+\subsection{二項分布}
+
+\subsection{正規分布}
+\newpage
+
+

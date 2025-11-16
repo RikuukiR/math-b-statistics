@@ -1,0 +1,1046 @@
+% 第２節 統計的な推測
+\section{統計的な推測}
+\subsection{母集団と標本}
+\begin{definitionbox}[def:母集団と標本]{\textbf{母集団と標本}}
+        標本調査の場合, 調査の対象全体を \textbf{ 母集団 } という.
+        母集団に属する個々の対象を \textbf{ 個体 } といい, 個体の総数を \textbf{ 母集団の大きさ } という.
+        また, 調査のために母集団から抜き出された個体の集合を \textbf{ 標本 } といい, 母集団から標本を抜き出すことを \textbf{ 抽出 } という.
+        標本に属する個体の数を \textbf{ 標本の大きさ } という.
+\end{definitionbox}
+\vspace{1em}
+
+\begin{definitionbox}[def:母集団分布]{\textbf{母集団分布}}
+        母集団から任意の大きさの標本を抽出したときの確率分布, 期待値, 分散, 標準偏差をそれぞれ,
+        母集団分布の \textbf{ 確率分布 }, \textbf{ 母平均 }, \textbf{ 母分散 }, \textbf{ 母標準偏差 } という.
+
+        特に, 母平均を \bm{$m$} , 母標準偏差を \bm{$\sigma$} で表す.
+\end{definitionbox}
+
+%例題　例20
+    \begin{example}[【教p.89 例20】]
+        数字 $1$ の札が $10$ 枚, 数字 $2$ の札が $20$ 枚, 数字 $3$ の札が $30$ 枚ある.
+        この札 $60$ 枚の札を母集団とし, 数字の札を変量と考える.
+        この母集団から $1$ 枚の札を無作為に抽出し, その札の数字を $X$ とすると, 母集団分布, 母平均 $m$ と母標準偏差 $\sigma$ を求めよ.
+    \end{example}
+
+    \begin{proof}\mbox{}\\
+        $X$ の確率分布, すなわち母集団分布及び $X^2$ の確率分布は次のようになる.
+
+        \begin{center}
+            \renewcommand{\arraystretch}{2.0}
+            \begin{tabular}{|c||c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X$ & $\answertable{1}$ & $\answertable{2}$ & $\answertable{3}$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X)$ & $\fracblankblue{10}{60}$ & $\fracblankblue{20}{60}$ & $\fracblankblue{30}{60}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+            \hspace{2em}
+            \begin{tabular}{|c||c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X^2$ & $\answertable{1}$ & $\answertable{4}$ & $\answertable{9}$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X^2)$ & $\fracblankblue{10}{60}$ & $\fracblankblue{20}{60}$ & $\fracblankblue{30}{60}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+        \end{center}
+        \vspace{0.5em}
+
+        母平均 $m$ は
+        \begin{align*}
+            m = \answermath{1 \cdot \dfrac{10}{60} + 2 \cdot \dfrac{20}{60} + 3 \cdot \dfrac{30}{60}} = \dfrac{7}{3}\\
+        \end{align*}
+        母標準偏差 $\sigma$ は
+        \begin{align*}
+            E(X^2) &= \answermath{1^2 \cdot \dfrac{10}{60} + 2^2 \cdot \dfrac{20}{60} + 3^2 \cdot \dfrac{30}{60}} = 6\\
+            V(X)   &= \answermath{6 - \left(\dfrac{7}{3}\right)^2} \\
+                    &= \dfrac{5}{9}\\
+            \therefore \sigma &= \answermath{\sqrt{\dfrac{5}{9}}} = \dfrac{\sqrt{5}}{3}
+        \end{align*}
+    \end{proof}
+    \newpage
+
+%練習27
+    \begin{exercise}[【教p.89 練習27】]
+        \begin{minipage}[t]{0.6\textwidth}
+            右に表は, $40$ 枚の札に書かれた数字とその枚数である. $40$ 枚の札を母集団, 数字の札を変量とするとき, 母集団分布を求めよ.
+            また, 母平均, 母標準偏差値を求めよ.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.35\textwidth}
+            \vspace{0pt}
+            \begin{center}
+                \renewcommand{\arraystretch}{1.8}
+                \begin{tabular}{|c||c|c|c|c|c|c|}
+                    \hline
+                    \rule{0pt}{3.5ex}数字 & $1$ & $2$ & $3$ & $4$ & $5$ & 計 \\[1ex]
+                    \hline
+                    \rule{0pt}{3.5ex}枚数 & $2$ & $6$ & $24$ & $6$ & $2$ & $40$ \\[1ex]
+                    \hline
+                \end{tabular}
+            \end{center}
+        \end{minipage}
+    \end{exercise}
+
+    \begin{proof}\mbox{}\\
+        数字の札を変量 $X$ とすると,母集団分布及び $X^2$ の確率分布は次のようになる.
+        \begin{center}
+            \renewcommand{\arraystretch}{2.0}
+            \begin{tabular}{|c||c|c|c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X$ & $\answertable{1}$ & $\answertable{2}$ & $\answertable{3}$ & $\answertable{4}$ & $\answertable{5}$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X)$ & $\fracblankblue{2}{40}$ & $\fracblankblue{6}{40}$ & $\fracblankblue{24}{40}$ & $\fracblankblue{6}{40}$ & $\fracblankblue{2}{40}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+            \hspace{2em}
+            \begin{tabular}{|c||c|c|c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X^2$ & $\answertable{1}$ & $\answertable{4}$ & $\answertable{9}$ & $\answertable{16}$ & $\answertable{25}$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X^2)$ & $\fracblankblue{2}{40}$ & $\fracblankblue{6}{40}$ & $\fracblankblue{24}{40}$ & $\fracblankblue{6}{40}$ & $\fracblankblue{2}{40}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+        \end{center}
+        \vspace{1em}
+
+        母平均 $m$ は
+        \begin{align*}
+            m = \answermath{1 \cdot \dfrac{2}{40} + 2 \cdot \dfrac{6}{40} + 3 \cdot \dfrac{24}{40} + 4 \cdot \dfrac{6}{40} + 5 \cdot \dfrac{2}{40}}
+            = \answermath{3}\\
+        \end{align*}
+        母標準偏差 $\sigma$ は
+        \begin{align*}
+            E(X^2) &= \answermath{1^2 \cdot \dfrac{2}{40} + 2^2 \cdot \dfrac{6}{40} + 3^2 \cdot \dfrac{24}{40} + 4^2 \cdot \dfrac{6}{40} + 5^2 \cdot \dfrac{2}{40}}
+            = \answermath{\dfrac{97}{10}}\\
+            V(X)   &= \answermath{\dfrac{97}{10} - 3^2} = \answermath{\dfrac{7}{10}}\\
+            \therefore \sigma &= \answermath{\sqrt{\dfrac{7}{10}}} = \answermath{\dfrac{\sqrt{70}}{10}}
+        \end{align*}
+    \end{proof}
+\newpage
+
+    \subsection{標本平均の分布}
+    \begin{definitionbox}[def:標本平均の期待値と標準偏差]{\textbf{標本平均}}
+        母集団から大きさ $n$ の無作為標本を抽出し, それらの変量 $x$ の値を $X_1, X_2, \ldots, X_n$ とするとき,
+
+        \begin{align*}
+            \overline{X} = \dfrac{X_1 + X_2 + \cdots + X_n}{n}
+        \end{align*}
+        を \textbf{ 標本平均 } という. $n$ を固定すると, 標本平均 $\overline{X}$ は確率変数となる.
+\end{definitionbox}
+
+    \begin{theorembox}[thm:標本平均の期待値と標準偏差]{\textbf{標本平均の期待値と標準偏差}}
+        母平均 $m$ と母標準偏差 $\sigma$ の母集団から大きさ $n$ の無作為標本を抽出するとき,
+        その標本平均 $\overline{X}$ の期待値 $E(\overline{X})$ と標準偏差 $\sigma(\overline{X})$ は次のようになる.
+        \begin{align}
+            \bm{E(\overline{X}) = m} \;\; ,\qquad \bm{\sigma(\overline{X})} = \dfrac{\bm{\sigma}}{\sqrt{\bm{n}}}
+        \end{align}
+    \end{theorembox}
+    \vspace{1.5em}
+
+%定理の証明
+    厳密ではないが, 直感を大切にしながら Theorem\ref{thm:標本平均の期待値と標準偏差} を証明してみよう.
+    \vspace{1.5em}
+
+    \begin{proof}\mbox{} Theorem\ref{thm:標本平均の期待値と標準偏差}\\
+        \indent 母平均 $m$ と母標準偏差 $\sigma$ の母集団から大きさ $n$ の無作為標本を抽出し,
+        それらの変量 $x$ の値を $X_1, X_2, \ldots, X_n$ とする. このとき, 標本平均の期待値 $E(\overline{X})$ は
+        \begin{align*}
+            E(\overline{X}) &= E\left(\answermath{\dfrac{X_1 + X_2 + \cdots + X_n}{n}}\right) \\
+                            &= \answermath{\dfrac{1}{n} \left\{E(X_1) + E(X_2) + \cdots + E(X_n)\right\}} && (\because \text{式}\ref{thm:aX + bYの期待値})
+        \end{align*}
+
+        ここで, 各 $X_k$ はどれも大きさ $1$ の標本として見ることができ $^{*}$, それは, 母集団分布に従う確率変数である.
+        よって,
+
+        \begin{align*}
+            E(X_1) = E(X_2) = \cdots = E(X_n) = \answermath{m} && (\because \text{Definition }\ref{def:母集団分布})
+        \end{align*}
+        と考えることができる.
+        したがって,
+        \begin{align*}
+            E(\overline{X}) = \answermath{\dfrac{1}{n} \cdot n m} = m
+        \end{align*}
+
+        また,
+        \begin{align*}
+            V(\overline{X}) &= V\left(\answermath{\dfrac{X_1 + X_2 + \cdots + X_n}{n}}\right)\\
+                            &= \answermath{\dfrac{1}{n^2} \left\{V(X_1) + V(X_2) + \cdots + V(X_n)\right\}} && (\because \text{式}\ref{eq:aX + bの分散})\\
+                            &= \answermath{\dfrac{1}{n^2} \cdot n \sigma^2} && (\because \text{Definition }\ref{def:母集団分布})\\
+                            &= \answermath{\dfrac{\sigma^2}{n}}
+        \end{align*}
+
+        $\therefore \sigma(\overline{X}) = \sqrt{V(\overline{X})} = \answermath{\dfrac{\sigma}{\sqrt{n}}}$
+    \end{proof}
+
+    \vfill
+
+    \noindent
+    \rule{\textwidth}{0.4pt}
+
+    \noindent
+    $^{*}$ 復元抽出については言うまでもないが, 非復元抽出については,
+    標本の大きさ $n$ に比べてが母集団の大きさが十分大きいときは, 非復元抽出と復元抽出の違いは無視できるとする.\\
+
+\newpage
+%例21
+    \begin{example}[【教p.90 例21】]
+        $1 , 2$  の数字が書かれているカードが $50$ 枚ずつある. この合計 $100$ 枚のカードからなる母集団から
+        復元抽出によって大きさ $3$ の無作為標本を抽出し, そのカードの数字を順に
+        $X_1, X_2, X_3$ とする. このとき, 標本平均 $\overline{X}$ の確率分布及び期待値 $E(\overline{X})$ を求めよ.
+    \end{example}
+
+    \begin{proof}\mbox{}\\
+        $l$ 回目に引いた数字の札を変量 $X_l$ とすると,母集団分布及び $X_l^2$ の確率分布は次のようになる.
+        \begin{center}
+            \renewcommand{\arraystretch}{2.0}
+            \begin{tabular}{|c||c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X_l$ & $\answertable{1}$ & $\answertable{2}$ & 計 \\
+                \hline
+                \rule{0pt}{9ex}$P(X_l)$ & $\fracblankblue{50}{100}$ & $\fracblankblue{50}{100}$ & $1$ \\
+                \hline
+            \end{tabular}
+            \hspace{2em}
+            \begin{tabular}{|c||c|c|c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X_l^2$ & $\answertable{1}$ & $\answertable{4}$ & 計 \\
+                \hline
+                \rule{0pt}{9ex}$P(X_l^2)$ & $\fracblankblue{50}{100}$ & $\fracblankblue{50}{100}$ & $1$ \\
+                \hline
+            \end{tabular}
+        \end{center}
+        \vspace{1em}
+
+        母平均 $m$ は
+        \begin{align*}
+            m = \answermath{1 \cdot \dfrac{50}{100} + 2 \cdot \dfrac{50}{100}}
+            = \answermath{3}\\
+        \end{align*}
+        母標準偏差 $\sigma$ は
+        \begin{align*}
+            E(X^2) &= \answermath{1^2 \cdot \dfrac{2}{40} + 2^2 \cdot \dfrac{6}{40} + 3^2 \cdot \dfrac{24}{40} + 4^2 \cdot \dfrac{6}{40} + 5^2 \cdot \dfrac{2}{40}}
+            = \answermath{\dfrac{97}{10}}\\
+            V(X)   &= \answermath{\dfrac{97}{10} - 3^2} = \answermath{\dfrac{7}{10}}\\
+            \therefore \sigma &= \answermath{\sqrt{\dfrac{7}{10}}} = \answermath{\dfrac{\sqrt{70}}{10}}
+        \end{align*}
+    \end{proof}
+    \vspace{2.5em}
+
+\newpage
+%例22
+    \begin{example}[【教p.92 例22】]
+        母平均を $60$ , 母標準偏差 $5$ の十分大きい母集団から大きさ $25$ 標本を抽出するとき,
+        その標本平均 $\overline{X}$ の期待値 $E(\overline{X})$ と標準偏差 $\sigma(\overline{X})$ を求めよ.
+    \end{example}
+
+    \begin{proof}\mbox{}\\
+        \indent 母平均 $\answertext{60}$ と母標準偏差 $\answertext{5}$ の母集団から大きさ $\answertext{25}$ の無作為標本を抽出し,
+        それらの変量 $x$ の値を $X_1, X_2, \ldots, X_n$ とする. このとき, 標本平均の期待値 $E(\overline{X})$ は
+        \begin{align*}
+            E(\overline{X}) &= E\left(\answermath{\dfrac{X_1 + X_2 + \cdots + X_{25}}{25}}\right) \\
+                            &= \answermath{\dfrac{1}{25} \left\{E(X_1) + E(X_2) + \cdots + E(X_{25})\right\}} && (\because \text{式}\ref{thm:aX + bYの期待値})
+        \end{align*}
+
+        ここで, 各 $X_k$ はどれも大きさ $1$ の標本として見ることができ, それは, 母集団分布に従う確率変数である.
+        よって,
+
+        \begin{align*}
+            E(X_1) = E(X_2) = \cdots = E(X_{25}) = \answermath{m} && (\because \text{Definition }\ref{def:母集団分布})
+        \end{align*}
+        と考えることができる.
+        したがって,
+        \begin{align*}
+            E(\overline{X}) = \answermath{\dfrac{1}{n} \cdot n m} = m = \answermath{60}
+        \end{align*}
+
+        また,
+        \begin{align*}
+            V(\overline{X}) &= V\left(\answermath{\dfrac{X_1 + X_2 + \cdots + X_{25}}{25}}\right)\\
+                            &= \answermath{\dfrac{1}{25^2} \left\{V(X_1) + V(X_2) + \cdots + V(X_{25})\right\}} && (\because \text{式}\ref{eq:aX + bの分散})\\
+                            &= \answermath{\dfrac{1}{25^2} \cdot 25 \sigma^2} && (\because \text{Definition }\ref{def:母集団分布})\\
+                            &= \answermath{\dfrac{\sigma^2}{25}}
+        \end{align*}
+
+        $\therefore \sigma(\overline{X}) = \sqrt{V(\overline{X})} = \answermath{\dfrac{\sigma}{\sqrt{25}}} = \answermath{\dfrac{5}{\sqrt{25}}} = \answermath{1}$
+    \end{proof}
+    \vspace{2.5em}
+
+%練習28
+    \begin{exercise}[【教p.92 練習28】]
+        母平均を $170$ , 母標準偏差 $8$ の十分大きい母集団から大きさ $16$ 標本を抽出するとき,
+        その標本平均 $\overline{X}$ の期待値と標準偏差を求めよ.
+    \end{exercise}
+
+    \begin{proof}\mbox{}\\
+        \begin{align*}
+            E(\overline{X}) = \answermath{m} = \answermath{170}
+        \end{align*}
+
+        また,
+        \begin{align*}
+            V(\overline{X}) &= \answermath{\dfrac{\sigma^2}{16}}
+        \end{align*}
+
+        $\therefore \sigma(\overline{X}) = \sqrt{V(\overline{X})} = \answermath{\dfrac{\sigma}{\sqrt{16}}} = \answermath{\dfrac{8}{\sqrt{16}}} = \answermath{2}$
+    \end{proof}
+\newpage
+
+%問題1
+\begin{problembox}[母平均と母標準偏差]
+    $1,2,3$ の数字が書かれたカードが, それぞれ $200$ 枚, $300$ 枚, $500$ 枚ずつある.
+    これを母集団とするとき, 以下の問いに答えよ.
+    \begin{enumerate}
+        \item 母集団から $1$ 枚のカードを引き, その数字を変量 $X$ とするとき,
+        $X$ の確率分布, 期待値, 標準偏差を求めよ.
+        \item 母集団から $16$ 枚のカードを引き, その数字を $X_1, X_2, \ldots, X_{16}$ とする.
+        $\overline{X} = \dfrac{X_1 + X_2 + \ldots + X_{16}}{16}$ の期待値 $E(\overline{X})$ と標準偏差 $\sigma(\overline{X})$ を求めよ.
+    \end{enumerate}
+\end{problembox}
+
+    （1）
+    \begin{problemsolution}[12cm]
+        \ifshowanswer\color{blue}\fi はじめに, 確率分布表を作成する.
+        \begin{center}
+            \renewcommand{\arraystretch}{2.0}
+            \begin{tabular}{|c||c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X$ & $1$ & $2$ & $3$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X)$ & $\fracblank{200}{1000}$ & $\fracblank{300}{1000}$ & $\fracblank{500}{1000}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+            \hspace{2em}
+            \begin{tabular}{|c||c|c|c|c|}
+                \hline
+                \rule{0pt}{4ex}$X^2$ & $1$ & $4$ & $9$ & 計 \\[1ex]
+                \hline
+                \rule{0pt}{6ex}$P(X^2)$ & $\fracblank{200}{1000}$ & $\fracblank{300}{1000}$ & $\fracblank{500}{1000}$ & $1$ \\[3ex]
+                \hline
+            \end{tabular}
+        \end{center}
+        \vspace{1em}
+
+        次に, 期待値を求める.
+        \begin{align*}
+            E(X) &= 1 \cdot \dfrac{200}{1000} + 2 \cdot \dfrac{300}{1000} + 3 \cdot \dfrac{500}{1000} \\
+                 &= 2.3\\
+            E(X^2) &= 1^2 \cdot \dfrac{200}{1000} + 2^2 \cdot \dfrac{300}{1000} + 3^2 \cdot \dfrac{500}{1000} \\
+                   &= 5.9
+        \end{align*}
+
+        最後に, 分散と標準偏差を求める.
+        \begin{align*}
+            V(X) &= E(X^2) - (E(X))^2 \text{ より,} \\
+                 &= 5.9 - (2.3)^2 \\
+                 &= 0.61\\
+            \therefore \sigma(X) &= \sqrt{V(X)} = \sqrt{0.61}
+        \end{align*}
+
+        \vspace{5\baselineskip}
+    \end{problemsolution}
+    \newpage
+
+    （2）
+    \begin{problemsolution}[15cm]
+        \ifshowanswer\color{blue}\fi はじめに, 期待値を求める.
+        \begin{align*}
+            E(\overline{X}) &= E\left(\dfrac{X_1 + X_2 + \cdots + X_{16}}{16}\right) \\
+                            &= \dfrac{1}{16} \left(E(X_1) + E(X_2) + \cdots + E(X_{16})\right) && \text{（ $\because$ 式\ref{eq:aX + bYの期待値} ）}
+        \end{align*}
+
+        母集団の大きさは $1000$ で十分大きいから,
+        \begin{align*}
+            E(X_1) &= E(X_2) = \cdots = E(X_{16}) = 2.3
+        \end{align*}
+
+        と考えることができる. $^{*}$よって,
+        \begin{align*}
+            E(\overline{X}) &= \dfrac{1}{16} \left(2.3 + 2.3 + \cdots + 2.3\right) \\
+                            &= \dfrac{1}{16} \times 16 \times 2.3 \\
+                            &= 2.3
+        \end{align*}
+
+        次に, 分散及び標準偏差を求める.
+        \begin{align*}
+            V(\overline{X}) &= V\left(\dfrac{X_1 + X_2 + \cdots + X_{16}}{16}\right) \\
+                            &= \dfrac{1}{16^2} \left(V(X_1) + V(X_2) + \cdots + V(X_{16})\right) && \text{（ $\because$ 式\ref{eq:aX + bの分散},式\ref{eq:独立な2つの確率変数の和の分散} ）}
+        \end{align*}
+
+        母集団の大きさは $1000$ で十分大きいから,
+        \begin{align*}
+            V(X_1) &= V(X_2) = \cdots = V(X_{16}) = 0.61
+        \end{align*}
+
+        と考えることができる. $^{*}$よって,
+        \begin{align*}
+            V(\overline{X}) &= \dfrac{1}{16^2} \left(0.61 + 0.61 + \cdots + 0.61\right) \\
+                            &= \dfrac{1}{16^2} \times 16 \times 0.61 \\
+                            &= \dfrac{0.61}{16} \\
+            \therefore \sigma(\overline{X}) &= \sqrt{V(\overline{X})} = \sqrt{\dfrac{0.61}{16}} \\
+                                            &= \dfrac{\sqrt{0.61}}{4}
+        \end{align*}
+
+        \vspace{5\baselineskip}
+        \end{problemsolution}
+
+        \vfill
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ 分散は期待値に依存するため, 母集団の大きさが十分大きい場合は, 母分散と標本分散はほぼ等しいと考えられる.
+    \newpage
+
+
+\begin{theorembox}[thm:標本平均の分布]{\textbf{標本平均の分布（中心極限定理）}}
+        母平均 $m$ , 母標準偏差 $\sigma$ の母集団から抽出された大きさ $n$ の無作為標本について, 標本平均 $\overline{X}$
+        は, $n$ が大きいとき, 近似的に正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従うとみなすことができる.\\
+
+        ※ここで学習しているのは統計学ではないため, \textbf{母集団の分布の仕方, 標本の大きさ} \bm{$n$}
+        \textbf{の大小に関わらず, 標本平均} \bm{$\overline{X}$} \textbf{は正規分布} $\bm{N}\left(\bm{m}, \dfrac{\bm{\sigma}^{\bm{2}}}{\bm{n}}\right)$
+        \textbf{に従う} として良いこととする.
+\end{theorembox}
+    \vspace{1.5em}
+
+    Theorem\ref{thm:標本平均の分布} より, \textbf{母集団の分布の仕方, 標本の大きさ} \bm{$n$}
+    \textbf{の大小に関わらず, 標本平均} \bm{$\overline{X}$} \textbf{は正規分布} $\bm{N}\left(\bm{m}, \dfrac{\bm{\sigma}^{\bm{2}}}{\bm{n}}\right)$
+    \textbf{に従う} ことがわかった.
+
+    しかし, このままでは \textbf{正規分布表を使うことができない} ため, \textbf{標準化 }($\bm{Z}$\textbf{ 変換})してやる必要がある. 標準化の式は以下の通りである.
+
+    \begin{align}
+        \label{eq:標準化}
+        \bm{Z} &\bm{=} \dfrac{\hspace{0.5em}\bm{\overline{X}} \bm{-} \textbf{(正規分布の平均)}\hspace{0.5em}}{\hspace{0.5em}\textbf{(正規分布の標準偏差)}\hspace{0.5em}}
+    \end{align}
+    \vspace{1em}
+
+    式\ref{eq:標準化}を使って標準化してやると, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+%応用例題３
+    \begin{example}[【教p.93 応用例題3】]
+        母平均 $50$ , 母標準偏差 $20$ をもつ母集団から, 大きさ $100$ の無作為標本を抽出するとき,
+        その標本平均 $\overline{X}$ が $54$ より大きい値をとる確率を求めよ.
+    \end{example}
+
+    \begin{proof}\mbox{}\\
+        \indent 母平均 $m = 50$ , 母標準偏差 $\sigma = 20$ , 標本の大きさ $n = 100$ である.
+        ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+
+        しかし, このままでは正規分布表を使えないため, $\overline{X}$ が $54$ より大きい値をとる確率を求めることができない. そのため標準化($Z$変換)し,
+        $Z$ を媒介変数として $\overline{X}$ の確率を求める.
+
+        \begin{align*}
+            \bm{Z} &\bm{=} \dfrac{\hspace{0.5em}\bm{\overline{X}} \bm{-} \textbf{(正規分布の平均)}\hspace{0.5em}}
+            {\hspace{0.5em}\textbf{(正規分布の標準偏差)}\hspace{0.5em}} && (\text{式 }\ref{eq:標準化}) \\
+            &= \answermath{\dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}}} = \answermath{\dfrac{\overline{X} - 50}{\sqrt{\dfrac{20^2}{100}}}}
+            = \dfrac{\overline{X} - 50}{2}
+        \end{align*}
+        \vspace{1em}
+
+        とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+        \begin{align*}
+            P(\overline{X} > 54) &= P\left(Z > \answertext{2}\right) \\
+            &= 0.5 - p(2) \\
+            &= 0.5 - \answertext{0.4772} = \answertext{0.0228}
+        \end{align*}
+
+    \end{proof}
+\newpage
+
+%練習問題29
+    \begin{exercise}[【教p.93 練習問題29】]
+        応用例題3 において, 標本の大きさを $400$ とするとき, 標本平均 $\overline{X}$ が $48$ より小さい値をとる確率を求めよ.
+    \end{exercise}
+
+    \begin{proof}\mbox{}\\
+        \indent 母平均 $m = 50$ , 母標準偏差 $\sigma = 20$ , 標本の大きさ $n = 400$ である.
+        ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+
+        しかし, このままでは正規分布表を使えないため, $\overline{X}$ が $48$ より小さい値をとる確率を求めることができない. そのため標準化($Z$変換)し,
+        $Z$ を媒介変数として $\overline{X}$ の確率を求める.
+
+        \begin{align*}
+            \bm{Z} &\bm{=} \dfrac{\hspace{0.5em}\bm{\overline{X}} \bm{-} \textbf{(正規分布の平均)}\hspace{0.5em}}
+            {\hspace{0.5em}\textbf{(正規分布の標準偏差)}\hspace{0.5em}} && (\text{式 }\ref{eq:標準化}) \\
+            &= \answermath{\dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}}} = \answermath{\dfrac{\overline{X} - 50}{\sqrt{\dfrac{20^2}{400}}}}
+            = \answermath{\overline{X} - 50}
+        \end{align*}
+        \vspace{1em}
+
+        とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+        \begin{align*}
+            P(\overline{X} < 48) &= P\left(Z < \answertext{-1}\right) \\
+            &= 0.5 - p(1) \\
+            &= 0.5 - \answertext{0.4772} = \answertext{0.0228}
+        \end{align*}
+    \end{proof}
+    \vspace{2.5em}
+
+\newpage
+% 推定
+\subsection{推定}
+
+    \begin{theorembox}[thm:母平均の推定]{\textbf{母平均の推定}}
+        母標準偏差を $\sigma$ とする. 標本の大きさ $n$ が大きいとき, 母平均 $m$ に対する信頼度 $95\%$ の信頼区間は
+
+        \begin{align}
+            \bm{\left[\quad \overline{X} - 1.96 \cdot} \dfrac{\bm{\sigma}}{\sqrt{\bm{n}}} \bm{\leq m \leq \overline{X}
+            + 1.96 \cdot} \dfrac{\bm{\sigma}}{\sqrt{\bm{n}}} \bm{\quad \right]}
+        \end{align}
+    \end{theorembox}
+    \vspace{1.5em}
+
+    Theorem\ref{thm:母平均の推定} を証明してみよう.
+
+    \begin{proof}\mbox{}\\
+        \indent 母平均を $m$ , 母標準偏差を $\sigma$ とおく.
+        ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+        しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+        $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+        \begin{align*}
+            Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+            &= \answermath{\dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}}}
+        \end{align*}
+
+        とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(\answermath{-1.96 \leq \dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}} \leq 1.96}\right) \\
+                &\Longleftrightarrow P\left(\answermath{-1.96 \cdot \sqrt{\dfrac{\sigma^2}{n}} \leq \overline{X} - m \leq 1.96 \cdot \sqrt{\dfrac{\sigma^2}{n}}}\right) \\
+                &\Longleftrightarrow P\left(\answermath{\overline{X} -1.96 \cdot \dfrac{\sigma}{\sqrt{n}} \leq m \leq \overline{X} +1.96 \cdot \dfrac{\sigma}{\sqrt{n}}}\right)
+            \end{align*}
+            \vspace{1em}
+
+            $\therefore$ 母平均 $m$ に対する信頼度 $95\%$ の信頼区間は $\left[\quad \overline{X} - 1.96 \cdot \dfrac{\sigma}{\sqrt{n}} \;\;, \;\; \overline{X} + 1.96 \cdot \dfrac{\sigma}{\sqrt{n}} \quad \right]$ となる.
+    \end{proof}
+    \vspace{2.5em}
+\newpage
+
+%練習32
+    \begin{exercise}[【教p.98 練習32】]
+        大量に生産されたある製品の中から, $100$ 個を無作為に抽出して長さを測ったところ, 平均値 $103.4$ cm, 標準偏差 $1.5$ cm であった.
+        この製品の平均の長さ $m$ cm に対して, 信頼度 $95\%$ の信頼区間を求めよ.
+
+        ただし, 小数第2位を四捨五入し, 小数第1位まで求めよ.
+    \end{exercise}
+
+    \begin{proof}\mbox{}\\
+        \indent 母平均を $m$ , 母標準偏差を $\sigma$ とおく.
+
+            さらに今, 標本の大きさ $n = \answertext{100}$ , 標本平均 $\overline{X} = \answertext{103.4}$ であり, 母標準偏差 $\sigma$ は不明な場合,
+            標本標準偏差を用いて良いことから $\sigma = 1.5$ とする.
+
+            ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+            しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \answermath{\dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}}} \\
+                &= \answermath{\dfrac{103.4 - m}{\sqrt{\dfrac{1.5^2}{100}}}} = \dfrac{103.4 - m}{0.15}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{103.4 - m}{0.15} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(\answermath{-1.96 \cdot 0.15 \leq 103.4 - m \leq 1.96 \cdot 0.15}\right) \\
+                &\Longleftrightarrow P(\answermath{103.4 -1.96 \cdot 0.15 \leq m \leq 103.4 +1.96 \cdot 0.15})
+            \end{align*}
+            \vspace{1em}
+
+            $\therefore$ 製品の平均の長さ $m$ cm に対する信頼度 $95\%$ の信頼区間は $\left[\quad 103.1 \;\;, \;\; 103.7 \quad \right]$ (ただし, 単位は cm)
+        \end{proof}
+
+\newpage
+%問題2
+    \begin{problembox}[母平均の推定]
+        重さの書かれていない砂糖の袋のうちから, $100$ 個を無作為に抽出して重さを量ったところ, 平均値が $500$ g, 標準偏差が $10$ g であった.
+        砂糖 $1$ 袋の重さの平均値を信頼度 $95\%$ で推定せよ.
+
+    \end{problembox}
+
+        \begin{problemsolution}[18cm]
+            \indent 母平均を $m$ , 母標準偏差を $\sigma$ とおく.
+
+            さらに今, 標本の大きさ $n = 100$ , 標本平均 $\overline{X} = 500$ であり, 母標準偏差 $\sigma$ は不明な場合,
+            標本標準偏差を用いて良い$^{*}$ことから $\sigma = 10$ とする.
+
+            ここで, 中心極限定理$^{**}$より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+            しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - m}{\sqrt{\dfrac{\sigma^2}{n}}} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(-1.96 \cdot \sqrt{\dfrac{\sigma^2}{n}} \leq \overline{X} - m \leq 1.96 \cdot \sqrt{\dfrac{\sigma^2}{n}}\right) \\
+                &\Longleftrightarrow P\left(\overline{X} -1.96 \cdot \dfrac{\sigma}{\sqrt{n}} \leq m \leq \overline{X} +1.96 \cdot \dfrac{\sigma}{\sqrt{n}}\right) \\
+                &\Longleftrightarrow P\left(500 -1.96 \cdot \dfrac{10}{\sqrt{100}} \leq m \leq 500 +1.96 \cdot \dfrac{10}{\sqrt{100}}\right) \\
+                &\Longleftrightarrow P(500 -1.96 \leq m \leq 500 +1.96)
+            \end{align*}
+
+            $\therefore$ 砂糖 $1$ 袋の重さの平均値を信頼度 $95\%$ で推定すると, 信頼区間は $\left[\quad 498.04 \;\;, \;\; 501.96 \quad \right]$ (ただし, 単位は g)
+        \end{problemsolution}
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ 高校数学においては, 標本の大きさが十分大きく, かつ母標準偏差が不明な場合, 母標準偏差に標本標準偏差を用いて良いこととする.\\
+        $^{**}$ 中心極限定理は, 高校数学では学習しないが, 標本の大きさが十分大きい場合, 標本平均は母集団の分布の仕方に依らず, 正規分布に従うことを示す定理である.
+        実は, 区間推定が成り立つ背景にはこの定理が関係している.
+
+        \vfill
+\newpage
+
+\begin{definitionbox}[def:母比率と標本比率]{\textbf{母比率と標本比率}}
+    母集団である特性Aを持つものの割合を その特性Aの \textbf{ 母比率 } という.
+    また, 抽出された標本の中で 特性Aを持つものの割合を \textbf{ 標本比率 } という.
+\end{definitionbox}
+\vspace{1.5em}
+
+\begin{theorembox}[thm:母比率の推定]{\textbf{母比率の推定}}
+    標本の大きさ $n$ が大きいとき, 標本比率を $R$ とするとき, 母比率 $p$ に対する信頼度 $95\%$ の信頼区間は
+
+    \begin{align}
+        \left[\quad \bm{R} - \bm{1.96} \cdot \sqrt{\dfrac{\bm{R}(\bm{1}-\bm{R})}{\bm{n}}} \;\;, \;\; \bm{R} + \bm{1.96} \cdot \sqrt{\dfrac{\bm{R}(\bm{1}-\bm{R})}{\bm{n}}} \quad \right]
+    \end{align}
+\end{theorembox}
+\vspace{1.5em}
+
+Theorem\ref{thm:母比率の推定} を証明してみよう.
+
+\begin{proof}\mbox{}\\
+    \indent ある特性Aの母比率が $p$ である母集団から無作為に抽出された大きさ $n$ の無作為標本を考える. このときの標本比率を $R$ とおく.
+    ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+    しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. 確率変数 $X$ の取り方を工夫することによって $\overline{X}$ の区間を求める.
+
+    \[
+    X = \begin{cases}
+            1 & \text{特性Aを持つもの} \\
+            0 & \text{特性Aを持たないもの}
+        \end{cases}
+    \]
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $X$ の確率分布は次のようになる.
+
+    \begin{center}
+        \renewcommand{\arraystretch}{2.0}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X)$} & \makebox[3em]{$\answertable{p}$} & \makebox[3em]{$\answertable{1-p}$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+        \hspace{2em}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X^2$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X^2)$} & \makebox[3em]{$\answertable{p}$} & \makebox[3em]{$\answertable{1-p}$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+    \end{center}
+    \vspace{1em}
+
+    このとき,
+    \begin{align*}
+        E(X) &= \answermath{1 \cdot p + 0 \cdot (1-p)} = p \\
+        E(X^2) &= \answermath{1^2 \cdot p + 0^2 \cdot (1-p)} = p \\
+        V(X) &= E(X^2) - (E(X))^2 = \answermath{p - p^2} = p(1-p) \\
+        \sigma(X) &= \sqrt{V(X)} = \answermath{\sqrt{p(1-p)}}
+    \end{align*}
+    \vspace{1em}
+
+        であるから, 標本平均 $\overline{X}$ は正規分布 $N\left( \answertext{p}, \answertext{\dfrac{p(1-p)}{n}}\right)$ に従う.
+        しかし, このままではまだ, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \answermath{\dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}}}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(\answermath{-1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} - p \leq 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}}\right) \\
+                &\Longleftrightarrow P\left(\answermath{\overline{X} -1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}}\right)
+            \end{align*}
+            \vspace{1em}
+
+            いま, 標本の大きさ $n$ , 標本平均 $\overline{X} = \dfrac{X_1 + X_2 + \cdots + X_{n}}{n} = \answertext{R}$ であり $^{*}$,
+            標本平均 $\overline{X}$ は 標本比率 $R$ である. また, 母比率 $p$ が不明な場合, 標本比率 $R$を用いて良い$^{**}$ことから $p = \answertext{R}$ とする.
+            以上より,
+
+            \begin{align*}
+                &P\left(\overline{X} -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{R -1.96 \sqrt{\dfrac{R(1-R)}{n}} \leq p \leq R +1.96 \sqrt{\dfrac{R(1-R)}{n}}}\right)
+            \end{align*}
+            \vspace{1.5em}
+
+            $\therefore$ 母比率 $p$ に対する信頼度 $95\%$ の信頼区間は $\left[\quad R - 1.96 \cdot \sqrt{\dfrac{R(1-R)}{n}} \;\;, \;\; R + 1.96 \cdot \sqrt{\dfrac{R(1-R)}{n}} \quad \right]$ となる.
+    \end{proof}
+    \vspace{2.5em}
+    \vfill
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ いま, 確率変数 $X$ は特性Aを持つならば $1$, 特性Aを持たないならば $0$ をとるように定めた. すなわち, $X_1 + X_2 + \cdots + X_{n}$
+        は標本中の特性Aを持つものの人数である $R \cdot n$ に等しい.\\
+        $^{**}$ 母比率が不明な場合,それは標本比率に非常に近いとみなすこととする.\\
+
+\newpage
+%例題6
+\begin{example}[【教p.99 例題6】]
+    ある世論調査で, 有権者から無作為抽出した $400$ 人ついて A政党の支持者を調べたら $144$ 人いた.
+    A政党の支持者の母比率 $p$ に対する信頼度 $95\%$ の信頼区間を求めよ.
+\end{example}
+
+\begin{proof}\mbox{}\\
+    \indent 政党Aの母比率が $p$ である母集団から無作為に抽出された大きさ $n$ の無作為標本を考える. このときの標本比率を $R$ とおく.
+    ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+    しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. 確率変数 $X$ の取り方を工夫することによって $\overline{X}$ の区間を求める.
+
+    \[
+    X = \begin{cases}
+            \ifshowanswer\color{blue}\fi\, 1 & \answermath{\text{政党Aの支持者}} \\
+            \ifshowanswer\color{blue}\fi\, 0 & \answermath{\text{政党Aの支持者でない}}
+        \end{cases}
+    \]
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $X$ の確率分布は次のようになる.
+
+    \begin{center}
+        \renewcommand{\arraystretch}{2.0}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X)$} & \makebox[3em]{$\answertable{p}$} & \makebox[3em]{$\answertable{1-p}$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+        \hspace{2em}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X^2$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X^2)$} & \makebox[3em]{$\answertable{p}$} & \makebox[3em]{$\answertable{1-p}$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+    \end{center}
+    \vspace{1em}
+
+    このとき,
+    \begin{align*}
+        E(X) &= \answermath{1 \cdot p + 0 \cdot (1-p)} = p \\
+        E(X^2) &= \answermath{1^2 \cdot p + 0^2 \cdot (1-p)} = p \\
+        V(X) &= E(X^2) - (E(X))^2 = \answermath{p - p^2} = \answermath{p(1-p)} \\
+        \sigma(X) &= \sqrt{V(X)} = \answermath{\sqrt{p(1-p)}}
+    \end{align*}
+    \vspace{1em}
+
+        であるから, 標本平均 $\overline{X}$ は正規分布 $N\left(\answermath{p, \dfrac{p(1-p)}{n}}\right)$ に従う.
+        しかし, このままではまだ, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \answermath{\dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}}}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(\answermath{-1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} - p \leq 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}}\right) \\
+                &\Longleftrightarrow P\left(\answermath{\overline{X} -1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}}\right)
+            \end{align*}
+            \vspace{1em}
+
+            いま, 標本の大きさ $n = \answertext{400}$ , 標本平均 $\overline{X} = \dfrac{X_1 + X_2 + \cdots + X_{400}}{400} = \answermath{\dfrac{144}{400}} = 0.36$ であり $^{*}$,
+            標本平均 $\overline{X}$ は 標本比率 $R = 0.36$ である. また, 母比率 $p$ が不明な場合, 標本比率 $R = 0.36$を用いて良い$^{**}$ことから $p = 0.36$ とする.
+            以上より,
+
+            \begin{align*}
+                &P\left(\overline{X} -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{R -1.96 \sqrt{\dfrac{R(1-R)}{n}} \leq p \leq R +1.96 \sqrt{\dfrac{R(1-R)}{n}}}\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{0.36 -1.96 \sqrt{\dfrac{0.36(1-0.36)}{400}} \leq p \leq 0.36 +1.96 \sqrt{\dfrac{0.36(1-0.36)}{400}}}\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{0.36 -1.96 \cdot 0.024 \leq p \leq 0.36 +1.96 \cdot 0.024}\right) \\
+                \Longleftrightarrow\ &P\left(0.36 -0.047 \leq p \leq 0.36 +0.047\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{0.313 \leq p \leq 0.407}\right) \\
+            \end{align*}
+            \vspace{1em}
+
+            $\therefore$ 母比率 $p$ に対する信頼度 $95\%$ の信頼区間は $\left[\quad 0.313 \;\;, \;\; 0.407 \quad \right]$ となる.
+    \end{proof}
+    \vspace{2.5em}
+    \vfill
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ いま, 確率変数 $X$ は特性Aの支持者ならば $1$, 特性Aの支持者でないならば $0$ をとるように定めた. すなわち, $X_1 + X_2 + \cdots + X_{400}$
+        は標本中の特性Aの支持者の人数である $144$ に等しい.\\
+        $^{**}$ 母比率が不明な場合,それは標本比率に非常に近いとみなすこととする.\\
+
+        \newpage
+
+
+\begin{exercise}[【教p.99 練習33】]
+    例題6において, 標本の大きさが $900$ 人のときは, A政党の支持者は $324$ 人いた. A政党の支持者の母比率 $p$ に対して, 信頼度 $95\%$ の信頼区間を求めよ.
+\end{exercise}
+
+\begin{proof}\mbox{}\\
+    \indent 政党Aの母比率が $p$ である母集団から無作為に抽出された大きさ $n$ の無作為標本を考える. このときの標本比率を $R$ とおく.
+    ここで, Theorem\ref{thm:標本平均の分布} より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+    しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. 確率変数 $X$ の取り方を工夫することによって $\overline{X}$ の区間を求める.
+
+    \[
+    X = \begin{cases}
+            \ifshowanswer\color{blue}\fi\, 1 & \answermath{\text{政党Aの支持者}} \\
+            \ifshowanswer\color{blue}\fi\, 0 & \answermath{\text{政党Aの支持者でない}}
+        \end{cases}
+    \]
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $X$ の確率分布は次のようになる.
+
+    \begin{center}
+        \renewcommand{\arraystretch}{2.0}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X)$} & \makebox[3em]{$\answertable{p}$} & \makebox[3em]{$1-p$} & \makebox[3em]{$\answertable{1}$} \\[3ex]
+            \hline
+        \end{tabular}
+        \hspace{2em}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X^2$} & \makebox[3em]{$\answertable{1}$} & \makebox[3em]{$\answertable{0}$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X^2)$} & \makebox[3em]{$p$} & \makebox[3em]{$\answertable{1-p}$} & \makebox[3em]{$\answertable{1}$} \\[3ex]
+            \hline
+        \end{tabular}
+    \end{center}
+    \vspace{1em}
+
+    このとき,
+    \begin{align*}
+        E(X) &= 1 \cdot p + 0 \cdot (1-p) = \answermath{p} \\
+        E(X^2) &= 1^2 \cdot p + 0^2 \cdot (1-p) = \answermath{p} \\
+        V(X) &= E(X^2) - (E(X))^2 = p - p^2 = \answermath{p(1-p)} \\
+        \sigma(X) &= \sqrt{V(X)} = \answermath{\sqrt{p(1-p)}}
+    \end{align*}
+    \vspace{1em}
+
+        であるから, 標本平均 $\overline{X}$ は正規分布 $N\left(\answertext{p}, \answertext{\dfrac{p(1-p)}{n}}\right)$ に従う.
+        しかし, このままではまだ, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \answermath{\dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}}}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(-1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} - p \leq 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                &\Longleftrightarrow P\left(\answermath{\overline{X} -1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}}\right)
+            \end{align*}
+            \vspace{1em}
+
+            いま, 標本の大きさ $n = 900$ , 標本平均 $\overline{X} = \dfrac{X_1 + X_2 + \cdots + X_{900}}{\answertext{900}} = \answertext{\dfrac{324}{900}} = 0.36$ であり $^{*}$,
+            標本平均 $\overline{X}$ は 標本比率 $R = 0.36$ である. また, 母比率 $p$ が不明な場合, 標本比率 $R = 0.36$を用いて良い$^{**}$ことから $p = 0.36$ とする.
+            以上より,
+
+            \begin{align*}
+                &P\left(\overline{X} -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{R -1.96 \sqrt{\dfrac{R(1-R)}{n}} \leq p \leq R +1.96 \sqrt{\dfrac{R(1-R)}{n}}}\right) \\
+                \Longleftrightarrow\ &P\left(0.36 -1.96 \sqrt{\dfrac{0.36(1-0.36)}{900}} \leq p \leq 0.36 +1.96 \sqrt{\dfrac{0.36(1-0.36)}{900}}\right) \\
+                \Longleftrightarrow\ &P\left(0.36 -1.96 \cdot 0.016 \leq p \leq 0.36 +1.96 \cdot 0.016\right) \\
+                \Longleftrightarrow\ &P\left(0.36 -0.031 \leq p \leq 0.36 +0.031\right) \\
+                \Longleftrightarrow\ &P\left(\answermath{0.329 \leq p \leq 0.391}\right) \\
+            \end{align*}
+            \vspace{1em}
+
+            $\therefore$ 母比率 $p$ に対する信頼度 $95\%$ の信頼区間は $\left[\quad 0.329 \;\;, \;\; 0.391 \quad \right]$ となる.
+    \end{proof}
+    \vspace{2.5em}
+
+    Theorem\ref{thm:母比率の推定} , 例題6, 練習33,と3題解いてきたが, 前半部分の解答はどの問題も全く同じである. 理論が身につくまでは何度も繰り返して
+    解くことに意味があるが, 共通テストなどの実践を考えたときにはあまりに非効率である.
+
+    したがって, 前半部分は頭の中だけで完結させ, 実際には \textbf{標準化あたり}から, 可能であれば実際に範囲を求めるところから計算を始められることが理想である.
+
+    \vfill
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ いま, 確率変数 $X$ は特性Aの支持者ならば $1$, 特性Aの支持者でないならば $0$ をとるように定めた. すなわち, $X_1 + X_2 + \cdots + X_{900}$
+        は標本中の特性Aの支持者の人数である $324$ に等しい.\\
+        $^{**}$ 母比率が不明な場合,それは標本比率に非常に近いとみなすこととする.\\
+
+\newpage
+\begin{problembox}[母比率の推定]
+    ある学校の生徒から無作為に $100$ 人を選び, 右利きの生徒を数えたところ, $90$ 人であった.
+    この学校の右利きの生徒の割合 $p$ を $95\%$ の信頼度で推定せよ.
+\end{problembox}
+
+    \begin{problemsolution}[22cm]
+        \indent 母比率を $p$ とおく.
+
+        今, この問題で考えることは「身長」や「体重」といった連続な変量ではなく, 「右利き」や「左利き」といった離散的な変量である.
+        このことから, 確率変数 $X$ は次のように定めることとする.
+        \[
+        X = \begin{cases}
+            1 & \text{右利きの生徒} \\
+            0 & \text{左利きの生徒}
+        \end{cases}
+        \]
+
+        以上より, 確率分布表（母集団分布表）は次のようになる.
+        \begin{center}
+            \renewcommand{\arraystretch}{2.0}
+            \begin{tabular}{|c||c|c|c|}
+                \hline
+                \rule{0pt}{4ex}\makebox[3em]{$X$} & \makebox[3em]{$1$} & \makebox[3em]{$0$} & \makebox[3em]{計} \\[1ex]
+                \hline
+                \rule{0pt}{6ex}\makebox[3em]{$P(X)$} & \makebox[3em]{$p$} & \makebox[3em]{$1-p$} & \makebox[3em]{$1$} \\[3ex]
+                \hline
+            \end{tabular}
+            \hspace{2em}
+            \begin{tabular}{|c||c|c|c|}
+                \hline
+                \rule{0pt}{4ex}\makebox[3em]{$X^2$} & \makebox[3em]{$1$} & \makebox[3em]{$0$} & \makebox[3em]{計} \\[1ex]
+                \hline
+                \rule{0pt}{6ex}\makebox[3em]{$P(X^2)$} & \makebox[3em]{$p$} & \makebox[3em]{$1-p$} & \makebox[3em]{$1$} \\[3ex]
+                \hline
+            \end{tabular}
+        \end{center}
+        \vspace{1em}
+
+        $\therefore \quad E(X) = 1 \cdot p + 0 \cdot \left(1-p\right) = p$
+
+        $\therefore \quad E(X^2) = 1^2 \cdot p + 0 \cdot \left(1-p\right) = p$
+
+        $\therefore \quad V(X) = E(X^2) - \left(E(X)\right)^2 = p - p^2 = p\left(1-p\right)$
+
+        $\therefore \quad \sigma(X) = \sqrt{V(X)} = \sqrt{p\left(1-p\right)}$
+
+        \vspace{1.5em}
+
+        ここで, 中心極限定理より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+
+        さらに上記より, 標本平均 $\overline{X}$ は正規分布 $N\left(p, \dfrac{p(1-p)}{n}\right)$ に従う.
+        しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+            $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+            \begin{align*}
+                Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+                &= \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}}
+            \end{align*}
+            \vspace{1.5em}
+
+            とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+            したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+            標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+            正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+            以上より,
+
+            \begin{align*}
+                &P(-1.96 \leq Z \leq 1.96) \\
+                &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \leq 1.96\right) \\
+                &\Longleftrightarrow P\left(-1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} - p \leq 1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                &\Longleftrightarrow P\left(\overline{X} -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) = 0.95\\
+            \end{align*}
+
+            いま, 標本の大きさ $n = 100$ , 標本平均 $\overline{X} = \dfrac{X_1 + X_2 + \cdots + X_{100}}{100} = 0.9$ であり $^{*}$,
+            標本平均 $\overline{X}$ は 標本比率 $R$ である. また, 母比率 $p$ が不明な場合, 標本比率 $R$を用いて良い$^{**}$ことから $p = 0.9$ とする.
+            以上より,
+
+            \begin{align*}
+                &P\left(\overline{X} -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq p \leq \overline{X} +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+                \Longleftrightarrow\ &P\left(R -1.96 \sqrt{\dfrac{R(1-R)}{n}} \leq p \leq R +1.96 \sqrt{\dfrac{R(1-R)}{n}}\right) \\
+                \Longleftrightarrow\ &P\left(0.9 -1.96 \sqrt{\dfrac{0.9(1-0.9)}{100}} \leq p \leq 0.9 +1.96 \sqrt{\dfrac{0.9(1-0.9)}{100}}\right)
+            \end{align*}
+            \vspace{1.5em}
+
+            $\therefore$ 右利きの生徒の割合を信頼度 $95\%$ で推定すると, 信頼区間は $\left[\quad 0.8412 \;\;, \;\; 0.9588 \quad \right]$ となる.
+    \end{problemsolution}
+
+    \vfill
+
+        \noindent
+        \rule{\textwidth}{0.4pt}
+
+        \noindent
+        $^{*}$ いま, 確率変数 $X$ は右利きならば $1$, 左利きならば $0$ をとるように定めた. すなわち, $X_1 + X_2 + \cdots + X_{100}$
+        は標本中の右利きの生徒の人数である $90$ に等しい.\\
+        $^{**}$ 母比率が不明な場合,それは標本比率に非常に近いとみなすこととする.\\
+
+\newpage

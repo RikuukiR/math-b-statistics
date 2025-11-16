@@ -1,0 +1,416 @@
+%仮説検定
+\subsection{仮説検定}
+
+\begin{definitionbox}[def:仮説検定]{\textbf{仮説検定}}
+    母集団に関して考えた仮定を \textbf{ 仮説 } $^{*}$といい, 標本から得られた結果によって, この仮説が正しいか正しくないかを判断する方法を
+    \textbf{ 仮説検定 } という.
+
+    また, 仮説が正しくないと判断することを, 仮説を \textbf{ 棄却する } という.
+
+    ※仮設検定ではどの程度小さい確率の事象が起こると仮説を棄却するかという基準をあらかじめ定めておく.
+    この基準となる確率 $\alpha$ を \textbf{ 有意水準 } という.
+\end{definitionbox}
+
+\begin{definitionbox}[def:棄却域]{\textbf{棄却域}}
+    仮説検定において, 有意水準 $\alpha$ に対して, 仮説が棄却される確率変数の値が定まる. この範囲を有意水準 $\alpha$ の \textbf{ 棄却域 } という.
+
+    ※確率変数の値が棄却域に入らなければ, 「\textbf{仮説を棄却できない}」という判断をする.
+    なお, 仮説が棄却できない場合, \textbf{その仮説が正しいと判断できるわけではない}.
+\end{definitionbox}
+
+\begin{theorembox}[thm:仮説検定の手順]{\textbf{仮説検定の手順}}
+    仮説検定の手順は次のようになる.
+    \begin{enumerate}
+        \item ある事象が起こった状況や原因を推測し, 仮説を立てる.
+        \item 有意水準 $\alpha$ を定め, 仮説にもとづいて棄却域を決める.
+        \item 標本から得られた確率変数の値が棄却域に入れば仮説を棄却し, 棄却域に入らなければ仮説を棄却できないと判断する.
+    \end{enumerate}
+\end{theorembox}
+
+\begin{definitionbox}[def:検定の種類]{\textbf{検定の種類}}
+    仮説に対して, 確率変数の値が異常に大きくても, 小さくても仮説が棄却したいとき, 棄却域を両側にとる.
+    このような検定を\textbf{両側検定}という. これに対し, 棄却域を片側にとる検定を\textbf{片側検定}という.
+\end{definitionbox}
+
+\vfill
+
+\noindent
+\rule{\textwidth}{0.4pt}
+
+\noindent
+$^{*}$ 仮説検定において, 正しいかどうか判断したい主張を \textbf{ 帰無仮説 } といい, それに反する仮定として立てた主張を \textbf{ 対立仮説 } という.
+
+\newpage
+%例題　例23
+\begin{example}[【教p.102 例23】]
+    ある $1$ 枚のコインを $400$ 回投げたところ, 表が $183$ 回出た。このコインは表と裏の出やすさに差があると判断して良いか.
+    有意水準 $5\%$ で検定せよ.
+\end{example}
+
+\begin{proof}\mbox{}\\
+    \indent 表が出る確率を $p$ とする.
+
+    いま考えたい仮説は「このコインは表と裏の出やすさに差があるかどうか」である。つまり、$p \neq 0.5$ である。
+    したがって、対立仮説を $ p \neq 0.5$ とし、帰無仮説を $\answertext{p = 0.5}$ とし、両側検定する。
+
+    帰無仮説が正しいと仮定すると、$400$ 回のうち表が出るの回数 $X$ は二項分布 $B(\answertext{400}, \answertext{0.5})$ に従う。$X$ の期待値(母平均) $m$
+    と標準偏差(母標準偏差) $\sigma$ は次のようになる。
+
+    \begin{align*}
+        m &= \answermath{400 \cdot 0.5} = 200 \\
+        \sigma &= \answermath{\sqrt{400 \cdot 0.5 \cdot (1-0.5)}} = 10
+    \end{align*}
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+        &= \dfrac{X - m}{\sigma} \\
+        &= \dfrac{X - 200}{10}
+    \end{align*}
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+    したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+    標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+    正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから,
+    有意水準 $5\%$ の棄却域は $\answertext{Z \leq -1.96}$ または $\answertext{Z \geq 1.96}$ となる.$X = 183$ のとき,
+
+    \begin{align*}
+        Z = \answermath{\dfrac{183 - 200}{10}} = -1.7
+    \end{align*}
+    \vspace{0.5em}
+
+    であり、この値は棄却域に入らないから、帰無仮説を棄却できない。
+
+    $\therefore$ このコインは\answertext{表と裏の出やすさに偏りがあると判断できない}.
+\end{proof}
+\newpage
+
+%練習34
+\begin{exercise}[【教p.103 練習34】]
+    ある $1$ 個のさいころを $180$ 回投げたところ, $1$ の目が $24$ 回出た。このさいころは $1$ の目が出る確率が
+    $\dfrac{1}{6}$ でないと判断して良いか.有意水準 $5\%$ で検定せよ.
+\end{exercise}
+
+\begin{proof}\mbox{}\\
+    \indent \answertext{$1$ の目が出る確率}を $p$ とする.
+
+    いま考えたい仮説は「このさいころは $1$ の目が出る確率が $\dfrac{1}{6}$ でないかどうか」である。つまり、$p \neq \answertext{\dfrac{1}{6}}$ である。
+    したがって、対立仮説を $ p \neq \dfrac{1}{6}$ とし、帰無仮説を $ \answertext{p = \dfrac{1}{6}}$ とし、両側検定する。
+
+    帰無仮説が正しいと仮定すると、$180$ 回のうち $1$ の目が出るの回数 $X$ は二項分布 $B(\answertext{180}, \answertext{\dfrac{1}{6}})$ に従う。
+    $X$ の期待値(母平均) $m$ と標準偏差(母標準偏差) $\sigma$ は次のようになる。
+
+    \begin{align*}
+        m &= 180 \cdot \dfrac{1}{6} = \answermath{30} \\
+        \sigma &= \sqrt{180 \cdot \dfrac{1}{6} \cdot (1-\dfrac{1}{6})} = \answermath{5}
+    \end{align*}
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+        &= \dfrac{X - m}{\sigma} \\
+        &= \answermath{\dfrac{X - 30}{5}}
+        \end{align*}
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+    したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+    標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+    正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから,
+    有意水準 $5\%$ の棄却域は $\answertext{Z \leq -1.96}$ または $\answertext{Z \geq 1.96}$ となる.$X =\answertext{24}$ のとき,
+
+    \begin{align*}
+        Z = \dfrac{24 - 30}{5} = \answermath{-1.2}
+    \end{align*}
+    \vspace{0.5em}
+
+    であり、この値は棄却域に入らないから、帰無仮説を棄却できない。
+
+    $\therefore$ このさいころは \answertext{$1$ の目が出る確率が $\dfrac{1}{6}$ でないと判断できない}.
+\end{proof}
+\newpage
+
+%例題　例24
+\begin{example}[【教p.103 例24】]
+    ある種子の発芽率は従来 $60\%$ であったが, それを発芽しやすいように品種改良した新しい種子から無作為に $150$ 個を
+    抽出して種をまいたところ、 $101$ 個が発芽した。この品種改良によって発芽率を上がったと判断して良いか.
+    有意水準 $5\%$ で検定せよ.
+\end{example}
+
+\begin{proof}\mbox{}\\
+    \indent \answertext{品種改良した新しい種子の発芽率}を $p$ とする.
+
+    いま考えたい仮説は「品種改良した新しい種子の発芽率が従来の発芽率より上がったかどうか」である。つまり、$p \answertext{>} 0.6$ である。
+    したがって、対立仮説を $ p \answertext{>} 0.6$ とし、帰無仮説を $ p \answertext{=} 0.6$ とし、片側検定する。
+
+    帰無仮説が正しいと仮定すると、$150$ 個の種子のうち発芽する種子の数 $X$ は二項分布 $B(\answertext{150}, \answertext{0.6})$ に従う。
+    $X$ の期待値(母平均) $m$ と標準偏差(母標準偏差) $\sigma$ は次のようになる。
+
+    \begin{align*}
+        m &= \answermath{150 \cdot 0.6} = \answermath{90} \\
+        \sigma &= \answermath{\sqrt{150 \cdot 0.6 \cdot (1-0.6)}} = \answermath{6}
+    \end{align*}
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+        &= \dfrac{X - m}{\sigma} \\
+        &= \answermath{\dfrac{X - 90}{6}}
+    \end{align*}
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+    したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+    標準正規分布は $y$ 軸に対して対称であることから $0.5 - 0.05 = 0.45$ となる $z$ の値を正規分布表から求めれば良い.
+    正規分布表から $0.45$ となる $z$ の値を求めると $1.65$ であるから,
+    有意水準 $5\%$ の棄却域は $\answertext{Z \geq 1.65}$ となる.$X = \answertext{101}$ のとき,
+
+    \begin{align*}
+        Z = \answertext{\dfrac{101 - 90}{6}} = \answertext{1.83 \ldots}
+    \end{align*}
+    \vspace{0.5em}
+
+    であり、この値は棄却域に\answertext{入るから、帰無仮説を棄却する}。
+
+    $\therefore$ この品種改良によって発芽率を上がったと\answertext{判断してよい}.
+\end{proof}
+\newpage
+
+%練習35
+\begin{exercise}[【教p.104 練習35】]
+    ある種子の発芽率は従来 $75\%$ であったが, 品種改良した新しい種子から無作為に $300$ 個を
+    抽出して種をまいたところ、 $237$ 個が発芽した。品種改良によって発芽率を上がったと判断して良いか.
+    有意水準 $5\%$ で検定せよ.
+\end{exercise}
+
+\begin{proof}\mbox{}\\
+    \indent \answertext{品種改良した新しい種子の発芽率}を $p$ とする.
+
+    いま考えたい仮説は「品種改良した新しい種子の発芽率が従来の発芽率より上がったかどうか」である。つまり、$p \answertext{> 0.75}$ である。
+    したがって、対立仮説を $ p \answertext{> 0.75}$ とし、帰無仮説を $ p \answertext{= 0.75}$ とし、片側検定する。
+
+    帰無仮説が正しいと仮定すると、$300$ 個の種子のうち発芽する種子の数 $X$ は二項分布 $B(\answertext{300}, \answertext{0.75})$ に従う。
+    $X$ の期待値(母平均) $m$ と標準偏差(母標準偏差) $\sigma$ は次のようになる。
+
+    \begin{align*}
+        m &= \answermath{300 \cdot 0.75} = \answermath{225} \\
+        \sigma &= \answermath{\sqrt{300 \cdot 0.75 \cdot (1-0.75)}} = \sqrt{56.25} = \answermath{7.5}
+    \end{align*}
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+        &= \dfrac{X - m}{\sigma} \\
+        &= \answermath{\dfrac{X - 225}{7.5}}
+    \end{align*}
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+    したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+    標準正規分布は $y$ 軸に対して対称であることから $0.5 - 0.05 = 0.45$ となる $z$ の値を正規分布表から求めれば良い.
+    正規分布表から $0.45$ となる $z$ の値を求めると $1.65$ であるから,
+    有意水準 $5\%$ の棄却域は $\answertext{Z \geq 1.65}$ となる.$X = \answertext{237}$ のとき,
+
+    \begin{align*}
+        Z = \answertext{\dfrac{237 - 225}{7.5}} = \answertext{1.6}
+    \end{align*}
+    \vspace{0.5em}
+
+    であり、この値は棄却域に\answertext{入らないから、帰無仮説を棄却できない}。
+
+    $\therefore$ この品種改良によって発芽率を上がったと\answertext{は判断できない}.
+\end{proof}
+
+\begin{altproof}
+    \indent 品種改良した新しい種子の発芽率を $p$ とする.
+
+    対立仮説を $ p > 0.75$ とし、帰無仮説を $ p = 0.75$ とし、片側検定する。
+
+    帰無仮説が正しいと仮定し、確率変数 $X$ は次のように定めることとする.
+    \[
+    X = \begin{cases}
+        1 & \text{発芽する} \\
+        0 & \text{発芽しない}
+    \end{cases}
+    \]
+
+    標本平均 $\overline{X}$ は標本比率 $R = \dfrac{\text{発芽した種子の数}}{\text{標本の大きさ}} = \dfrac{237}{300} = 0.79$ に等しい.
+
+    ここで、中心極限定理より、標本平均 $\overline{X}$ は正規分布 $N\left(p, \dfrac{p(1-p)}{n}\right)$ に従う。
+    標準化すると、
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \\
+        &= \dfrac{0.79 - 0.75}{\sqrt{\dfrac{0.75(1-0.75)}{300}}} \\
+        &= \dfrac{0.04}{\sqrt{\dfrac{0.1875}{300}}} \\
+        &= \dfrac{0.04}{\sqrt{0.000625}} \\
+        &= \dfrac{0.04}{0.025} \\
+        &= 1.6
+    \end{align*}
+    \vspace{0.5em}
+
+    有意水準 $5\%$ の棄却域は $Z \geq 1.65$ であるから、$Z = 1.6$ はこの棄却域に入らない。
+
+    したがって、帰無仮説を棄却できない。
+
+    $\therefore$ この品種改良によって発芽率を上がったとは判断できない.
+\end{altproof}
+
+\newpage
+\begin{problembox}[母比率の検定]
+    野球チーム F, H の年間の対戦成績は, H の17勝8敗であった. このとき, 両チームの間に力の差があると判断して良いか. 有意水準 $5\%$ で検定せよ.
+\end{problembox}
+
+\begin{problemsolution}[22cm]
+    \indent Fが勝つ確率を $p$ とする.
+
+    いま考えたい仮説は「FがHに勝つ確率が $0.5$ でないかどうか」である。つまり、$p \neq 0.5$ である。
+    したがって、対立仮説を $ p \neq 0.5$ とし、帰無仮説を $ p = 0.5$ とし、両側検定する。
+
+    帰無仮説が正しいと仮定し、確率変数 $X$ は次のように定めることとする.
+    \[
+    X = \begin{cases}
+        1 & \text{Fが勝つ} \\
+        0 & \text{Hが勝つ}
+    \end{cases}
+    \]
+
+    以上より, 確率分布表（母集団分布表）は次のようになる.
+    \begin{center}
+        \renewcommand{\arraystretch}{2.0}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X$} & \makebox[3em]{$1$} & \makebox[3em]{$0$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X)$} & \makebox[3em]{$p$} & \makebox[3em]{$1-p$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+        \hspace{2em}
+        \begin{tabular}{|c||c|c|c|}
+            \hline
+            \rule{0pt}{4ex}\makebox[3em]{$X^2$} & \makebox[3em]{$1$} & \makebox[3em]{$0$} & \makebox[3em]{計} \\[1ex]
+            \hline
+            \rule{0pt}{6ex}\makebox[3em]{$P(X^2)$} & \makebox[3em]{$p$} & \makebox[3em]{$1-p$} & \makebox[3em]{$1$} \\[3ex]
+            \hline
+        \end{tabular}
+    \end{center}
+    \vspace{1em}
+
+    $\therefore \quad E(X) = 1 \cdot p + 0 \cdot \left(1-p\right) = p$
+
+    $\therefore \quad E(X^2) = 1^2 \cdot p + 0 \cdot \left(1-p\right) = p$
+
+    $\therefore \quad V(X) = E(X^2) - \left(E(X)\right)^2 = p - p^2 = p\left(1-p\right)$
+
+    $\therefore \quad \sigma(X) = \sqrt{V(X)} = \sqrt{p\left(1-p\right)}$
+
+    \vspace{1.5em}
+
+    ここで, 中心極限定理より, 標本平均 $\overline{X}$ は母集団の分布の仕方に依らず, 正規分布 $N\left(m, \dfrac{\sigma^2}{n}\right)$ に従う.
+
+    さらに上記より, 標本平均 $\overline{X}$ は正規分布 $N\left(p, \dfrac{p(1-p)}{n}\right)$ に従う.
+    しかし, このままでは, 確率が $0.95$ となる $\overline{X}$ の区間を求めることができない. そのため標準化($Z$変換)し,
+        $Z$ を媒介変数として $\overline{X}$ の区間を求める.
+
+        \begin{align*}
+            Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+            &= \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}}
+        \end{align*}
+        \vspace{1.5em}
+
+        とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+        したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+        標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+        正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから, 確率が $0.95$ となる $Z$ の区間は $-1.96 \leq Z \leq 1.96$ となる.
+        以上より,
+
+        \begin{align*}
+            &P(-1.96 \leq Z \leq 1.96) \\
+            &\Longleftrightarrow P\left(-1.96 \leq \dfrac{\overline{X} - p}{\sqrt{\dfrac{p(1-p)}{n}}} \leq 1.96\right) \\
+            &\Longleftrightarrow P\left(-1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} - p \leq 1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+            &\Longleftrightarrow P\left(p -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} \leq p +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) = 0.95\\
+        \end{align*}
+
+        いま, 標本の大きさ $n = 25$ であるから
+
+        \begin{align*}
+            &P\left(p -1.96 \sqrt{\dfrac{p(1-p)}{n}} \leq \overline{X} \leq p +1.96 \sqrt{\dfrac{p(1-p)}{n}}\right) \\
+            \Longleftrightarrow\ &P\left(0.5 -1.96 \sqrt{\dfrac{0.5(1-0.5)}{25}} \leq \overline{X} \leq 0.5 +1.96 \sqrt{\dfrac{0.5(1-0.5)}{25}}\right)\\
+            \Longleftrightarrow\ &P\left(0.5 -1.96 \cdot 0.1 \leq \overline{X} \leq 0.5 +1.96 \cdot 0.1\right)\\
+            \Longleftrightarrow\ &P\left(0.304 \leq \overline{X} \leq 0.696\right) \tag{$*$}\label{eq:hypothesis-range}
+        \end{align*}
+        \vspace{1em}
+
+        ここで、$\overline{X}$ は標本平均であるから、標本平均 $\overline{X} = \dfrac{17}{25} = 0.68$ であり,
+        これは\eqref{eq:hypothesis-range}の範囲に入るから、帰無仮説を棄却できない。
+
+        $\therefore$ 両チームの間に力の差があるとは判断できない.
+\end{problemsolution}
+
+\ifshowanswer
+\newpage
+
+\begin{problembox}[母比率の検定]
+    野球チーム F, H の年間の対戦成績は, H の17勝8敗であった. このとき, 両チームの間に力の差があると判断して良いか. 有意水準 $5\%$ で検定せよ.
+\end{problembox}
+\fi
+
+\begin{altproof}
+    \indent FがHに勝つ確率を $p$ とする.
+
+    いま考えたい仮説は「FがHに勝つ確率が $0.5$ でないかどうか」である。つまり、$p \neq 0.5$ である。
+    したがって、対立仮説を $ p \neq 0.5$ とし、帰無仮説を $ p = 0.5$ とし、両側検定する。
+
+    帰無仮説が正しいと仮定すると、$25$ 回の対戦のうちFが勝つ回数 $X$ は二項分布 $B(25, 0.5)$ に従う。$X$ の期待値(母平均) $m$
+    と標準偏差(母標準偏差) $\sigma$ は次のようになる。
+
+    \begin{align*}
+        m &= 25 \cdot 0.5 = 12.5 \\
+        \sigma &= \sqrt{25 \cdot 0.5 \cdot (1-0.5)} = \sqrt{6.25} = 2.5
+    \end{align*}
+
+    \begin{align*}
+        Z &= \dfrac{\overline{X} - (\text{正規分布の平均})}{(\text{正規分布の標準偏差})} \\
+        &= \dfrac{X - m}{\sigma} \\
+        &= \dfrac{X - 12.5}{2.5}
+    \end{align*}
+    \vspace{0.5em}
+
+    とおくと, 確率変数 $Z$ は標準正規分布 $N(0, 1)$ に従う.
+
+    したがって, 確率変数 $Z$ に対して, 正規分布表を使用することが出来る. 正規分布表は, 正の部分のみに対して使用することができ,
+    標準正規分布は $y$ 軸に対して対称であることから $0.95 \div 2 = 0.475$ となる $z$ の値を正規分布表から求めれば良い.
+    正規分布表から $0.475$ となる $z$ の値を求めると $1.96$ であるから,
+    有意水準 $5\%$ の棄却域は $Z \leq -1.96$ または $Z \geq 1.96$ となる.$X = 17$ のとき,
+
+    \begin{align*}
+        Z = \dfrac{17 - 12.5}{2.5} = 1.8
+    \end{align*}
+    \vspace{0.5em}
+
+    であり、この値は棄却域に入らないから、帰無仮説を棄却できない。
+
+    $\therefore$ 両チームの間に力の差があるとは判断できない.
+\end{altproof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
